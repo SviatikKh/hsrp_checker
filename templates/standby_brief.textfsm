@@ -1,0 +1,16 @@
+Value INTERFACE (\S+)
+Value GROUP (\d+)
+Value PRIORITY (\d+)
+Value PREEMPT (\S?)
+Value STATE (\w+)
+Value ACTIVE (\S+)
+Value STANDBY (\S+)
+Value VIRTUAL_IP (\d+\.\d+\.\d+\.\d+)
+
+Start
+  ^Interface\s+Grp\s+Pri\s+P\s+State\s+Active\s+Standby\s+Virtual\s+IP -> HSRP_TABLE
+  ^.*$$ -> Continue
+
+HSRP_TABLE
+  ^${INTERFACE}\s+${GROUP}\s+${PRIORITY}\s+${PREEMPT}\s+${STATE}\s+${ACTIVE}\s+${STANDBY}\s+${VIRTUAL_IP} -> Record
+  ^\s*$$ -> Start
